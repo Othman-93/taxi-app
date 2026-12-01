@@ -1,4 +1,4 @@
-package com.fleet_service.fleet.service;
+package com.fleet_service;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
