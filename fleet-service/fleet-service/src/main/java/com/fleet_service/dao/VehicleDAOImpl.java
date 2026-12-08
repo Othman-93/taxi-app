@@ -2,6 +2,8 @@ package com.fleet_service.dao;
 
 import com.fleet_service.entity.Vehicle;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,7 +12,7 @@ import java.util.Optional;
 
 @Repository
 public class VehicleDAOImpl implements VehicleDAO {
-
+    @PersistenceContext
     private EntityManager entityManager;
 
     @Override

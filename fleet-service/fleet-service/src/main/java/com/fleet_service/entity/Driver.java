@@ -5,7 +5,11 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "drivers")
@@ -21,6 +25,9 @@ public class Driver {
     @Column(name = "license_number", nullable = false,
             unique = true, length = 50)
     private String licenseNumber;
+
+    @OneToMany(mappedBy = "driver")
+    private Set<Shift> shifts = new HashSet<>();
 
     public Driver() {
     }
@@ -40,5 +47,9 @@ public class Driver {
 
     public String getLicenseNumber() {
         return licenseNumber;
+    }
+
+    public Set<Shift> getShifts() {
+        return shifts;
     }
 }
