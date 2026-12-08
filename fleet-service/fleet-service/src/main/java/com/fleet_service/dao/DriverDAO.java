@@ -12,5 +12,7 @@ public interface DriverDAO {
 
     Optional<Driver> findById(Long id);
 
+    Optional<Driver> findByIdForUpdate(Long id);
+
     List<Driver> findAll();
 }

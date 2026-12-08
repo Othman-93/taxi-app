@@ -11,5 +11,7 @@ public interface VehicleDAO {
 
     Optional<Vehicle> findById(Long id);
 
+    Optional<Vehicle> findByIdForUpdate(Long id);
+
     List<Vehicle> findAll();
 }

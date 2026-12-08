@@ -12,4 +12,10 @@ public interface ShiftDAO {
     Optional<Shift> findById(Long id);
 
     List<Shift> findAll();
+
+    List<Shift> findActiveShifts();
+
+    Optional<Shift> findActiveByDriverId(Long driverId);
+
+    Optional<Shift> findActiveByVehicleId(Long vehicleId);
 }

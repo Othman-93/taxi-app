@@ -2,6 +2,8 @@ package com.fleet_service.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -34,8 +36,9 @@ public class Shift {
     @Column(name = "end_date")
     private LocalDateTime endDate;
 
-    @Column(name = "availability", nullable = false)
-    private boolean availability = true;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private ShiftAvailability availability = ShiftAvailability.AVAILABLE;
 
     public Shift() {
     }
@@ -70,11 +73,11 @@ public class Shift {
         this.endDate = endDate;
     }
 
-    public boolean getAvailability() {
+    public ShiftAvailability getAvailability() {
         return availability;
     }
 
-    public void setAvailability(boolean availability) {
+    public void setAvailability(ShiftAvailability availability) {
         this.availability = availability;
     }
 }

@@ -26,7 +26,7 @@ CREATE TABLE shifts (
     vehicle_id BIGINT NOT NULL,
     start_date DATETIME(6) NOT NULL,
     end_date DATETIME(6) DEFAULT NULL,
-    availability BOOLEAN NOT NULL DEFAULT TRUE,
+    status ENUM('AVAILABLE', 'ON_BREAK', 'RESERVED', 'BUSY') NOT NULL DEFAULT 'AVAILABLE',
 
     PRIMARY KEY (id),
     CONSTRAINT fk_shifts_driver FOREIGN KEY (driver_id) REFERENCES drivers (id),

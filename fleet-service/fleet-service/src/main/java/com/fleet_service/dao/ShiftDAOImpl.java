@@ -25,8 +25,15 @@ public class ShiftDAOImpl implements ShiftDAO {
     @Override
     @Transactional(readOnly = true)
     public Optional<Shift> findById(Long id) {
-        Shift shift = entityManager.find(Shift.class, id);
-        return Optional.ofNullable(shift);
+        return entityManager
+                .createQuery(
+                        "SELECT s FROM Shift s JOIN FETCH s.driver JOIN FETCH s.vehicle WHERE s.id = :id",
+                        Shift.class
+                )
+                .setParameter("id", id)
+                .getResultList()
+                .stream()
+                .findFirst();
     }
 
     @Override
@@ -38,5 +45,49 @@ public class ShiftDAOImpl implements ShiftDAO {
                         Shift.class
                 )
                 .getResultList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Shift> findActiveShifts() {
+        return entityManager
+                .createQuery(
+                        "SELECT s FROM Shift s JOIN FETCH s.driver JOIN FETCH s.vehicle "
+                                + "WHERE s.endDate IS NULL ORDER BY s.id",
+                        Shift.class
+                )
+                .getResultList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<Shift> findActiveByDriverId(Long driverId) {
+        return entityManager
+                .createQuery(
+                        "SELECT s FROM Shift s JOIN FETCH s.driver JOIN FETCH s.vehicle "
+                                + "WHERE s.driver.id = :driverId AND s.endDate IS NULL ORDER BY s.id",
+                        Shift.class
+                )
+                .setParameter("driverId", driverId)
+                .setMaxResults(1)
+                .getResultList()
+                .stream()
+                .findFirst();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<Shift> findActiveByVehicleId(Long vehicleId) {
+        return entityManager
+                .createQuery(
+                        "SELECT s FROM Shift s JOIN FETCH s.driver JOIN FETCH s.vehicle "
+                                + "WHERE s.vehicle.id = :vehicleId AND s.endDate IS NULL ORDER BY s.id",
+                        Shift.class
+                )
+                .setParameter("vehicleId", vehicleId)
+                .setMaxResults(1)
+                .getResultList()
+                .stream()
+                .findFirst();
     }
 }
