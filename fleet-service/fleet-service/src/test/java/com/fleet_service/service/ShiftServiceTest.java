@@ -151,6 +151,17 @@ class ShiftServiceTest {
     }
 
     @Test
+    void getAllShiftsIncludesActiveAndHistoricalShifts() {
+        Shift activeShift = newShift();
+        Shift endedShift = newShift();
+        endedShift.setEndDate(LocalDateTime.now().minusMinutes(5));
+        List<Shift> allShifts = List.of(activeShift, endedShift);
+        when(shiftDAO.findAll()).thenReturn(allShifts);
+
+        assertEquals(allShifts, shiftService.getAllShifts());
+    }
+
+    @Test
     void getActiveShiftsIncludesActiveShiftsWithEveryAvailability() {
         List<Shift> activeShifts = List.of(ShiftAvailability.values()).stream()
                 .map(availability -> {

@@ -67,6 +67,10 @@ public class ShiftService {
         return shiftDAO.findActiveShifts();
     }
 
+    public List<Shift> getAllShifts() {
+        return shiftDAO.findAll();
+    }
+
     public Optional<Vehicle> findActiveVehicle(Long vehicleId) {
         validateId(vehicleId, "Vehicle");
 

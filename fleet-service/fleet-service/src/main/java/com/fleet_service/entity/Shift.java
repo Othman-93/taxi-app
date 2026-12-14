@@ -37,7 +37,7 @@ public class Shift {
     private LocalDateTime endDate;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false)
+    @Column(name = "availability_status", nullable = false)
     private ShiftAvailability availability = ShiftAvailability.AVAILABLE;
 
     public Shift() {
